@@ -1,0 +1,15 @@
+{
+  "name": "shanaurov-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Личный сайт Георгия Шанаурова — разработка сайтов под ключ. Сайт-визитка 5 000 ₽, остальное по договорённости.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}

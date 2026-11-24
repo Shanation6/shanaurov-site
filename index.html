@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Георгий Шанауров — разработка сайтов под ключ</title>
+  <meta name="description" content="Георгий Шанауров — программист. Делаю быстрые сайты для бизнеса: сайт-визитка за 5 000 ₽ под ключ, лендинги, каталоги и доработка существующих сайтов.">
+  <meta name="author" content="Георгий Шанауров">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Георгий Шанауров — разработка сайтов под ключ">
+  <meta property="og:description" content="Сайт-визитка за 5 000 ₽ под ключ. Лендинги, каталоги и доработка сайтов — по договорённости.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="assets/images/project-neftesbor.png">
+
+  <!-- Favicon: планета с кольцом -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2228%22 fill=%22%235B7CFA%22/><ellipse cx=%2250%22 cy=%2250%22 rx=%2246%22 ry=%2213%22 fill=%22none%22 stroke=%22%239D6CFF%22 stroke-width=%226%22 transform=%22rotate(-20 50 50)%22/></svg>">
+
+  <!-- Typography: Unbounded (display, кириллица) + Manrope (текст, кириллица) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-to-content">Перейти к основному содержанию</a>
+
+  <!-- Космический фон: звёзды + туманности -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="nebula nebula-a" aria-hidden="true"></div>
+  <div class="nebula nebula-b" aria-hidden="true"></div>
+  <div class="nebula nebula-c" aria-hidden="true"></div>
+
+  <!-- 1. ШАПКА -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Георгий Шанауров — на главную">
+        <span class="brand-text">шанауров</span>
+        <span class="brand-dot" aria-hidden="true"></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a href="#works" class="nav-link">Работы</a></li>
+          <li><a href="#services" class="nav-link">Услуги</a></li>
+          <li><a href="#about" class="nav-link">Обо мне</a></li>
+          <li><a href="#process" class="nav-link">Процесс</a></li>
+          <li><a href="#faq" class="nav-link">Вопросы</a></li>
+          <li><a href="#contact" class="nav-link">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-primary btn-sm header-cta">
+          <span>Обсудить проект</span>
+        </a>
+
+        <button type="button" class="mobile-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть главное меню">
+          <span class="hamburger-line" aria-hidden="true"></span>
+          <span class="hamburger-line" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+    <!-- Мобильное меню -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <div class="mobile-menu-content">
+        <nav aria-label="Мобильная навигация">
+          <ul class="mobile-nav-list">
+            <li><a href="#works" class="mobile-nav-link"><span class="mobile-nav-num">01</span>Работы</a></li>
+            <li><a href="#services" class="mobile-nav-link"><span class="mobile-nav-num">02</span>Услуги</a></li>
+            <li><a href="#about" class="mobile-nav-link"><span class="mobile-nav-num">03</span>Обо мне</a></li>
+            <li><a href="#process" class="mobile-nav-link"><span class="mobile-nav-num">04</span>Процесс</a></li>
+            <li><a href="#faq" class="mobile-nav-link"><span class="mobile-nav-num">05</span>Вопросы</a></li>
+            <li><a href="#contact" class="mobile-nav-link"><span class="mobile-nav-num">06</span>Контакты</a></li>
+          </ul>
+        </nav>
+        <div class="mobile-menu-footer">
+          <a href="#contact" class="btn btn-primary btn-block mobile-cta">Обсудить проект</a>
+          <p class="mobile-menu-note">Георгий Шанауров · разработка сайтов</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 2. ПЕРВЫЙ ЭКРАН -->
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="container hero-container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-eyebrow" data-hero="badge">
+              <span class="status-pulse-dot" aria-hidden="true"></span>
+              <span class="eyebrow-text" data-cms="hero-badge">Георгий Шанауров · открыт к новым проектам</span>
+            </div>
+
+            <h1 id="hero-title" class="hero-title">
+              <span class="hero-line"><span class="hero-line-inner" data-cms="hero-line-1">Запускаю сайты.</span></span>
+              <span class="hero-line"><span class="hero-line-inner" data-cms="hero-line-2" data-cms-type="html">Как <em class="hero-accent">ракеты</em>.</span></span>
+            </h1>
+
+            <p class="hero-description" data-hero="desc" data-cms="hero-desc" data-cms-type="html">
+              Я&nbsp;программист, собираю сайты с&nbsp;инженерной точностью: сайт-визитка под ключ&nbsp;&mdash; <strong>5&nbsp;000&nbsp;₽</strong>, сложные проекты&nbsp;&mdash; по&nbsp;договорённости.
+            </p>
+
+            <div class="hero-actions" data-hero="actions">
+              <a href="#contact" class="btn btn-primary btn-lg" data-magnetic>
+                <span>Обсудить проект</span>
+                <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </a>
+              <a href="#works" class="btn btn-ghost btn-lg" data-magnetic>
+                <span>Смотреть работы</span>
+                <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <polyline points="19 12 12 19 5 12"></polyline>
+                </svg>
+              </a>
+            </div>
+
+            <div class="hero-tags-row" data-hero="tags">
+              <span class="tag-item">Лендинги</span>
+              <span class="tag-separator" aria-hidden="true">✦</span>
+              <span class="tag-item">Сайты-визитки</span>
+              <span class="tag-separator" aria-hidden="true">✦</span>
+              <span class="tag-item">Каталоги</span>
+            </div>
+          </div>
+
+          <!-- Орбитальная система -->
+          <div class="hero-visual-col" data-hero="visual">
+            <div class="orbit-system" aria-hidden="true">
+              <div class="orbit-glow"></div>
+              <div class="planet">
+                <span class="planet-mono">ГШ</span>
+              </div>
+
+              <div class="orbit-ring orbit-ring-1">
+                <div class="orbit-chip-pos">
+                  <span class="orbit-chip">HTML · CSS · JS</span>
+                </div>
+              </div>
+              <div class="orbit-ring orbit-ring-2">
+                <div class="orbit-chip-pos">
+                  <span class="orbit-chip">Адаптив</span>
+                </div>
+                <div class="orbit-chip-pos orbit-chip-pos-half">
+                  <span class="orbit-chip">SEO</span>
+                </div>
+              </div>
+              <div class="orbit-ring orbit-ring-3">
+                <div class="orbit-chip-pos">
+                  <span class="orbit-chip">Скорость</span>
+                </div>
+                <div class="orbit-chip-pos orbit-chip-pos-half">
+                  <span class="orbit-chip">Чистый код</span>
+                </div>
+              </div>
+
+              <div class="float-card float-card-price">
+                <span class="float-card-value" data-cms="price-vizitka">5 000 ₽</span>
+                <span class="float-card-label">визитка под ключ</span>
+              </div>
+              <div class="float-card float-card-adaptive">
+                <span class="float-card-value">100%</span>
+                <span class="float-card-label">адаптив под телефон</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-scroll-hint" data-hero="hint" aria-hidden="true">
+          <span class="scroll-hint-text">Листайте вниз</span>
+          <span class="scroll-hint-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Бегущая строка -->
+    <div class="marquee-section" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Сайты-визитки</span><i>✦</i><span>Лендинги</span><i>✦</i><span>Каталоги</span><i>✦</i><span>Редизайн</span><i>✦</i><span>Адаптив</span><i>✦</i><span>SEO</span><i>✦</i><span>Скорость</span><i>✦</i><span>Чистый код</span><i>✦</i>
+        </div>
+        <div class="marquee-group">
+          <span>Сайты-визитки</span><i>✦</i><span>Лендинги</span><i>✦</i><span>Каталоги</span><i>✦</i><span>Редизайн</span><i>✦</i><span>Адаптив</span><i>✦</i><span>SEO</span><i>✦</i><span>Скорость</span><i>✦</i><span>Чистый код</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. РАБОТЫ -->
+    <section class="section works-section" id="works" aria-labelledby="works-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <div class="section-eyebrow"><span class="section-num">01</span><span class="section-label">Проекты</span></div>
+          <h2 id="works-title" class="section-title">Уже в&nbsp;продакшене</h2>
+          <p class="section-lead">
+            Реальные сайты, которые работают и&nbsp;приносят заявки. Не&nbsp;макеты&nbsp;&mdash; живые проекты, которые можно открыть прямо сейчас.
+          </p>
+        </header>
+
+        <div class="projects-list">
+          <!-- ПРОЕКТ 01 -->
+          <article class="project-card" id="project-01" data-reveal="left" data-tilt>
+            <div class="project-media">
+              <div class="browser-frame">
+                <div class="browser-bar">
+                  <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="browser-url">neftesbor.ru</div>
+                  <span class="browser-badge">B2B Каталог</span>
+                </div>
+                <div class="project-image-wrap">
+                  <picture>
+                    <source srcset="assets/images/project-neftesbor.webp" type="image/webp">
+                    <img src="assets/images/project-neftesbor.png" alt="Интерфейс каталога нефтесборного оборудования Енисей-Спас" width="1440" height="920" loading="lazy" data-parallax>
+                  </picture>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-info">
+              <div class="project-header-meta">
+                <span class="project-index">01</span>
+                <span class="project-category" data-cms="p1-category">Каталог оборудования · B2B</span>
+              </div>
+              <h3 class="project-name" data-cms="p1-name">Енисей-Спас</h3>
+              <p class="project-desc" data-cms="p1-desc">
+                Каталог нефтесборного оборудования с&nbsp;категориями, карточками товаров и&nbsp;формированием заявки на&nbsp;поставку.
+              </p>
+
+              <ul class="features-list">
+                <li>
+                  <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Поиск и&nbsp;категории</span>
+                </li>
+                <li>
+                  <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Карточки оборудования</span>
+                </li>
+                <li>
+                  <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Корзина и&nbsp;запрос расчёта</span>
+                </li>
+              </ul>
+
+              <div class="project-actions">
+                <a href="https://neftesbor.ru/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost project-btn" data-cms-href="p1-url" aria-label="Открыть сайт Енисей-Спас в новой вкладке">
+                  <span>Открыть сайт</span>
+                  <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ПРОЕКТ 02 -->
+          <article class="project-card project-card-reversed" id="project-02" data-reveal="right" data-tilt>
+            <div class="project-media">
+              <div class="browser-frame">
+                <div class="browser-bar">
+                  <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="browser-url">shanation6.github.io/talantland-syte</div>
+                  <span class="browser-badge">Образование</span>
+                </div>
+                <div class="project-image-wrap">
+                  <picture>
+                    <source srcset="assets/images/project-talantland.webp" type="image/webp">
+                    <img src="assets/images/project-talantland.png" alt="Сайт детской студии ТалантЛэнд" width="1440" height="920" loading="lazy" data-parallax>
+                  </picture>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-info">
+              <div class="project-header-meta">
+                <span class="project-index">02</span>
+                <span class="project-category" data-cms="p2-category">Образование · Сайт студии</span>
+              </div>
+              <h3 class="project-name" data-cms="p2-name">ТалантЛэнд</h3>
+              <p class="project-desc" data-cms="p2-desc">
+                Программы обучения, видео занятий и&nbsp;знакомство с&nbsp;преподавателем&nbsp;&mdash; с&nbsp;переходом к&nbsp;записи на&nbsp;пробный урок.
+              </p>
+
+              <ul class="features-list">
+                <li>
+                  <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Программы и&nbsp;стоимость</span>
+                </li>
+                <li>
+                  <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Живые видео и&nbsp;фотографии</span>
+                </li>
+                <li>
+                  <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Форма записи</span>
+                </li>
+              </ul>
+
+              <div class="project-actions">
+                <a href="https://shanation6.github.io/talantland-syte/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost project-btn" data-cms-href="p2-url" aria-label="Открыть сайт ТалантЛэнд в новой вкладке">
+                  <span>Открыть сайт</span>
+                  <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ПРОЕКТ 03 -->
+          <article class="project-card" id="project-03" data-reveal="left" data-tilt>
+            <div class="project-media">
+              <div class="browser-frame">
+                <div class="browser-bar">
+                  <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="browser-url">ikigai-mastermind.ru</div>
+                  <span class="browser-badge">Сообщество</span>
+                </div>
+                <div class="project-image-wrap">
+                  <picture>
+                    <source srcset="assets/images/project-ikigai.webp" type="image/webp">
+                    <img src="assets/images/project-ikigai.png" alt="Сайт предпринимательского мастермайнда Икигай" width="1440" height="920" loading="lazy" data-parallax>
+                  </picture>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-info">
+              <div class="project-header-meta">
+                <span class="project-index">03</span>
+                <span class="project-category" data-cms="p3-category">Сообщество · Мастермайнд</span>
+              </div>
+              <h3 class="project-name" data-cms="p3-name">Икигай</h3>
+              <p class="project-desc" data-cms="p3-desc">
+                Сайт предпринимательского мастермайнда с&nbsp;программой, архивом встреч и&nbsp;интерактивным конструктором целей.
+              </p>
+
+              <ul class="features-list">
+                <li>
+                  <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Презентация формата</span>
+                </li>
+                <li>
+                  <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Архив встреч</span>
+                </li>
+                <li>
+                  <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Конструктор целей и&nbsp;заявка на&nbsp;участие</span>
+                </li>
+              </ul>
+
+              <div class="project-actions">
+                <a href="https://ikigai-mastermind.ru/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost project-btn" data-cms-href="p3-url" aria-label="Открыть сайт Икигай в новой вкладке">
+                  <span>Открыть сайт</span>
+                  <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. УСЛУГИ И ЦЕНЫ -->
+    <section class="section services-section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <div class="section-eyebrow"><span class="section-num">02</span><span class="section-label">Услуги и цены</span></div>
+          <h2 id="services-title" class="section-title">Понятные форматы, честные цены</h2>
+          <p class="section-lead">
+            Визитка&nbsp;&mdash; по&nbsp;фиксированной цене. Всё остальное считаем после разговора о&nbsp;задаче: без скрытых платежей и&nbsp;сюрпризов в&nbsp;процессе.
+          </p>
+        </header>
+
+        <div class="pricing-grid" data-stagger>
+          <!-- Главная карточка: визитка -->
+          <div class="price-card price-card-featured">
+            <div class="price-card-inner">
+              <div class="price-card-top">
+                <span class="price-badge">Фиксированная цена</span>
+                <h3 class="price-name" data-cms="s1-name">Сайт-визитка</h3>
+                <p class="price-desc" data-cms="s1-desc">Одна страница, которая представляет вас или ваш бизнес и&nbsp;приводит заявки.</p>
+              </div>
+              <div class="price-value-row">
+                <span class="price-value" data-cms="price-vizitka">5 000 ₽</span>
+                <span class="price-note">под ключ</span>
+              </div>
+              <ul class="price-includes">
+                <li>
+                  <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Дизайн и&nbsp;вёрстка одной страницы</span>
+                </li>
+                <li>
+                  <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Адаптив под телефон и&nbsp;планшет</span>
+                </li>
+                <li>
+                  <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Кнопки связи: почта, телефон, мессенджеры</span>
+                </li>
+                <li>
+                  <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Базовое SEO и&nbsp;запуск на&nbsp;вашем домене</span>
+                </li>
+              </ul>
+              <a href="#contact" class="btn btn-primary btn-block" data-magnetic>
+                <span>Заказать визитку</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Остальные форматы -->
+          <div class="price-card">
+            <div class="price-card-top">
+              <span class="price-badge price-badge-soft">По договорённости</span>
+              <h3 class="price-name" data-cms="s2-name">Лендинг</h3>
+              <p class="price-desc" data-cms="s2-desc">Для одной услуги, продукта или события: предложение, подробности, ответы на&nbsp;вопросы и&nbsp;понятный способ обратиться.</p>
+            </div>
+            <div class="price-value-row">
+              <span class="price-value price-value-soft">от задачи</span>
+            </div>
+            <ul class="price-includes">
+              <li>
+                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Продающая структура и&nbsp;анимации</span>
+              </li>
+              <li>
+                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Формы заявок и&nbsp;интеграции</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="price-card">
+            <div class="price-card-top">
+              <span class="price-badge price-badge-soft">По договорённости</span>
+              <h3 class="price-name" data-cms="s3-name">Сайт компании</h3>
+              <p class="price-desc" data-cms="s3-desc">Для бизнеса с&nbsp;несколькими направлениями: услуги, о&nbsp;компании, примеры работ и&nbsp;контакты.</p>
+            </div>
+            <div class="price-value-row">
+              <span class="price-value price-value-soft">от задачи</span>
+            </div>
+            <ul class="price-includes">
+              <li>
+                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Несколько страниц и&nbsp;разделов</span>
+              </li>
+              <li>
+                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Единый стиль и&nbsp;навигация</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="price-card">
+            <div class="price-card-top">
+              <span class="price-badge price-badge-soft">По договорённости</span>
+              <h3 class="price-name" data-cms="s4-name">Каталог</h3>
+              <p class="price-desc" data-cms="s4-desc">Для товаров, которые нужно показать и&nbsp;обсудить перед покупкой: категории, характеристики, запрос расчёта.</p>
+            </div>
+            <div class="price-value-row">
+              <span class="price-value price-value-soft">от задачи</span>
+            </div>
+            <ul class="price-includes">
+              <li>
+                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Карточки товаров и&nbsp;фильтры</span>
+              </li>
+              <li>
+                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Корзина и&nbsp;заявка на&nbsp;расчёт</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Доработка -->
+        <div class="service-row-special" data-reveal>
+          <div class="special-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+          </div>
+          <div class="special-content">
+            <h3>Уже есть сайт?</h3>
+            <p>Можно начать с&nbsp;доработки: исправить структуру, обновить оформление, ускорить загрузку или добавить нужные разделы. Тоже по&nbsp;договорённости.</p>
+          </div>
+          <a href="#contact" class="btn btn-ghost special-btn"><span>Обсудить доработку</span></a>
+        </div>
+
+        <p class="pricing-footnote" data-reveal>Домен и&nbsp;хостинг оплачиваются отдельно провайдеру и&nbsp;регистрируются на&nbsp;вас&nbsp;&mdash; сайт всегда остаётся вашим.</p>
+      </div>
+    </section>
+
+    <!-- 5. ОБО МНЕ -->
+    <section class="section about-section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <div class="section-eyebrow"><span class="section-num">03</span><span class="section-label">Обо мне</span></div>
+          <h2 id="about-title" class="section-title">Один программист. Без посредников</h2>
+        </header>
+
+        <div class="about-card" data-reveal>
+          <div class="about-card-inner">
+            <div class="about-person-col">
+              <div class="about-avatar" aria-hidden="true">
+                <div class="avatar-ring"></div>
+                <div class="avatar-sphere"><span>ГШ</span></div>
+              </div>
+              <div class="about-person-meta">
+                <span class="about-name" data-cms="about-name">Георгий Шанауров</span>
+                <span class="about-role" data-cms="about-role">Программист · веб-разработчик</span>
+              </div>
+              <div class="about-education">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                <div>
+                  <strong data-cms="edu-title">Аэрокосмический колледж им.&nbsp;М.&nbsp;Ф.&nbsp;Решетнева</strong>
+                  <span data-cms="edu-sub">Специальность&nbsp;&mdash; программист</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-story-col">
+              <blockquote class="about-quote">
+                <p data-cms="about-story" data-cms-type="html">
+                  Любая сложная система собирается из&nbsp;простых надёжных деталей и&nbsp;проверяется на&nbsp;каждом шаге&nbsp;&mdash; этому меня научила инженерная школа. Так&nbsp;же я&nbsp;собираю сайты&nbsp;&mdash; от&nbsp;первого наброска до&nbsp;запуска. Вы&nbsp;общаетесь напрямую со&nbsp;мной: без менеджеров, испорченного телефона и&nbsp;раздутых смет.
+                </p>
+              </blockquote>
+
+              <ul class="principles-list" data-stagger>
+                <li>
+                  <span class="p-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </span>
+                  <p><strong>Прямой контакт.</strong> Пишите мне напрямую&nbsp;&mdash; все вопросы и&nbsp;правки решаются быстро.</p>
+                </li>
+                <li>
+                  <span class="p-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </span>
+                  <p><strong>Чистый код.</strong> Быстрая загрузка, адаптив под любые устройства, независимость от&nbsp;конструкторов.</p>
+                </li>
+                <li>
+                  <span class="p-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  </span>
+                  <p><strong>Фиксированные договорённости.</strong> Состав, сроки и&nbsp;стоимость согласуем до&nbsp;старта работ.</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ПРОЦЕСС -->
+    <section class="section process-section" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <div class="section-eyebrow"><span class="section-num">04</span><span class="section-label">Процесс</span></div>
+          <h2 id="process-title" class="section-title">От первого сообщения до запуска</h2>
+        </header>
+
+        <div class="process-track" id="process-track">
+          <div class="process-line" aria-hidden="true"><span id="process-line-fill"></span></div>
+
+          <div class="process-step" data-step>
+            <div class="step-num-circle">01</div>
+            <div class="step-content">
+              <span class="step-sublabel">Брифинг</span>
+              <h3 class="step-title">Обсуждаем</h3>
+              <p class="step-text">Разбираемся в&nbsp;задаче, аудитории и&nbsp;материалах.</p>
+            </div>
+          </div>
+
+          <div class="process-step" data-step>
+            <div class="step-num-circle">02</div>
+            <div class="step-content">
+              <span class="step-sublabel">План полёта</span>
+              <h3 class="step-title">Согласуем</h3>
+              <p class="step-text">Структура, внешний вид, объём, стоимость и&nbsp;сроки.</p>
+            </div>
+          </div>
+
+          <div class="process-step" data-step>
+            <div class="step-num-circle">03</div>
+            <div class="step-content">
+              <span class="step-sublabel">Сборка</span>
+              <h3 class="step-title">Разрабатываем</h3>
+              <p class="step-text">Собираю сайт, обсуждаем правки, проверяю сценарии.</p>
+            </div>
+          </div>
+
+          <div class="process-step" data-step>
+            <div class="step-num-circle">04</div>
+            <div class="step-content">
+              <span class="step-sublabel">Старт</span>
+              <h3 class="step-title">Запускаем</h3>
+              <p class="step-text">Подключаем домен, передаю материалы и&nbsp;доступы.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ВОПРОСЫ -->
+    <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <header class="section-header" data-reveal>
+          <div class="section-eyebrow"><span class="section-num">05</span><span class="section-label">Вопросы и ответы</span></div>
+          <h2 id="faq-title" class="section-title">Частые вопросы</h2>
+        </header>
+
+        <div class="faq-accordion" id="faq-list" data-stagger>
+          <details class="faq-item" open>
+            <summary class="faq-summary">
+              <span class="faq-question" data-cms="faq1-q">Сколько стоит сайт?</span>
+              <span class="faq-icon-box" aria-hidden="true">
+                <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </summary>
+            <div class="faq-answer">
+              <p data-cms="faq1-a" data-cms-type="html">Сайт-визитка&nbsp;&mdash; 5&nbsp;000&nbsp;₽ под ключ, цена фиксированная. Лендинги, сайты компаний и&nbsp;каталоги&nbsp;&mdash; по&nbsp;договорённости: оцениваю после обсуждения задачи, количества страниц и&nbsp;сложности функций.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span class="faq-question" data-cms="faq2-q">Что нужно для начала?</span>
+              <span class="faq-icon-box" aria-hidden="true">
+                <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </summary>
+            <div class="faq-answer">
+              <p data-cms="faq2-a" data-cms-type="html">Расскажите о&nbsp;бизнесе и&nbsp;задаче. Если есть старый сайт, примеры, тексты или фотографии&nbsp;&mdash; отправьте их. Дальше определим, каких материалов не&nbsp;хватает.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span class="faq-question" data-cms="faq3-q">Сколько времени занимает работа?</span>
+              <span class="faq-icon-box" aria-hidden="true">
+                <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </summary>
+            <div class="faq-answer">
+              <p data-cms="faq3-a" data-cms-type="html">Визитка обычно готова за&nbsp;несколько дней. Срок сложных проектов зависит от&nbsp;объёма и&nbsp;готовности материалов&nbsp;&mdash; точные сроки согласуем до&nbsp;начала разработки и&nbsp;фиксируем в&nbsp;договорённостях.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span class="faq-question" data-cms="faq4-q">Можно доработать существующий сайт?</span>
+              <span class="faq-icon-box" aria-hidden="true">
+                <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </summary>
+            <div class="faq-answer">
+              <p data-cms="faq4-a" data-cms-type="html">Да. Изучу текущий сайт, оценю структуру и&nbsp;код, после чего предложу оптимальный план доработок.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span class="faq-question" data-cms="faq5-q">Кто оплачивает домен и хостинг?</span>
+              <span class="faq-icon-box" aria-hidden="true">
+                <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </summary>
+            <div class="faq-answer">
+              <p data-cms="faq5-a" data-cms-type="html">Эти расходы оплачиваются отдельно хостинг-провайдеру и&nbsp;регистратору. Домен и&nbsp;личные кабинеты регистрируются непосредственно на&nbsp;вас.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span class="faq-question" data-cms="faq6-q">Будет ли сайт находиться в поиске?</span>
+              <span class="faq-icon-box" aria-hidden="true">
+                <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </summary>
+            <div class="faq-answer">
+              <p data-cms="faq6-a" data-cms-type="html">Да, закладываю правильную семантическую структуру HTML, мета-теги и&nbsp;OpenGraph. Это обеспечивает корректную индексацию поисковыми системами Яндекс и&nbsp;Google.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. КОНТАКТЫ -->
+    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-box" data-reveal>
+          <div class="contact-glow" aria-hidden="true"></div>
+          <div class="section-eyebrow"><span class="section-num">06</span><span class="section-label">Контакты</span></div>
+          <h2 id="contact-title" class="contact-title" data-cms="contact-title">Запустим ваш сайт?</h2>
+          <p class="contact-description" data-cms="contact-desc" data-cms-type="html">
+            Напишите мне на&nbsp;почту: расскажите о&nbsp;вашем бизнесе, задачах сайта и&nbsp;комфортных сроках. Отвечаю в&nbsp;течение дня и&nbsp;сориентирую по&nbsp;формату работы.
+          </p>
+
+          <div class="contact-actions">
+            <a href="mailto:shanation@yandex.ru" class="btn btn-primary btn-lg contact-btn" data-magnetic data-cms-href="email" aria-label="Написать Георгию на почту shanation@yandex.ru">
+              <svg class="btn-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+              <span>Написать на почту</span>
+            </a>
+          </div>
+
+          <div class="contact-alt-row">
+            <a href="mailto:shanation@yandex.ru" class="contact-alt-card" data-cms-href="email" aria-label="Написать на почту shanation@yandex.ru">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+              <span data-cms="email-text">shanation@yandex.ru</span>
+            </a>
+            <a href="https://github.com/Shanation6" target="_blank" rel="noopener noreferrer" class="contact-alt-card" aria-label="Профиль GitHub Shanation6">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.04 11.04 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path></svg>
+              <span>github.com/Shanation6</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. ФУТЕР -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-top-row">
+        <div class="footer-brand-block">
+          <a href="#top" class="footer-brand" aria-label="Георгий Шанауров — наверх">
+            <span class="brand-text">шанауров</span>
+            <span class="brand-dot" aria-hidden="true"></span>
+          </a>
+          <p class="footer-tagline" data-cms="footer-tagline" data-cms-type="html">
+            Программист. Собираю быстрые сайты для бизнеса&nbsp;&mdash; вручную, без конструкторов.
+          </p>
+          <div class="footer-status-pill">
+            <span class="status-pulse-dot" aria-hidden="true"></span>
+            <span>Открыт к новым проектам</span>
+          </div>
+        </div>
+
+        <div class="footer-spec-block">
+          <div class="footer-col-header">Специализация</div>
+          <ul class="footer-spec-list">
+            <li>
+              <strong>Сайты-визитки</strong>
+              <span>Под ключ за 5 000 ₽</span>
+            </li>
+            <li>
+              <strong>Лендинги</strong>
+              <span>Фокус на одном продукте или услуге</span>
+            </li>
+            <li>
+              <strong>Каталоги</strong>
+              <span>Витрина товаров с запросом расчёта</span>
+            </li>
+            <li>
+              <strong>Редизайн и доработка</strong>
+              <span>Чистый код и ускорение загрузки</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-contact-block">
+          <div class="footer-col-header">Связаться со мной</div>
+          <p class="footer-contact-desc">Обсудить задачу или задать вопрос:</p>
+          <div class="footer-contact-cards">
+            <a href="mailto:shanation@yandex.ru" class="footer-card-btn" data-cms-href="email" aria-label="Написать на электронную почту shanation@yandex.ru">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+              <div class="footer-card-info">
+                <span class="footer-card-label">Почта</span>
+                <span class="footer-card-value" data-cms="email-text">shanation@yandex.ru</span>
+              </div>
+            </a>
+            <a href="https://github.com/Shanation6" target="_blank" rel="noopener noreferrer" class="footer-card-btn" aria-label="Профиль GitHub Shanation6">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.04 11.04 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path></svg>
+              <div class="footer-card-info">
+                <span class="footer-card-label">GitHub</span>
+                <span class="footer-card-value">Shanation6</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-row">
+        <div class="footer-copy-text">
+          © <span id="current-year">2026</span> Георгий Шанауров. Сделано с&nbsp;космической точностью.
+        </div>
+        <a href="#top" class="footer-back-to-top" aria-label="Вернуться к началу страницы">
+          <span>Наверх</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CMS: применяет правки из админки (если есть) -->
+  <script src="assets/js/cms.js"></script>
+
+  <!-- GSAP локально: анимации работают без интернета -->
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
